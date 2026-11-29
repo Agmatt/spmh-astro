@@ -188,13 +188,13 @@ const details = [
               <label
                 for='emailAddress'
                 class='block text-sm font-bold text-slate-700 mb-2'>
-                Email Address <span class='text-[#860f0f]'>*</span>
+                Email Address{' '}
+                <span class='text-slate-400 font-normal'>(Optional)</span>
               </label>
               <input
                 type='email'
                 name='emailAddress'
                 id='emailAddress'
-                required
                 placeholder='john@example.com'
                 class='w-full px-4 py-3 border border-slate-200 rounded-xl bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#125276] focus:border-transparent transition-all'
               />
@@ -385,8 +385,11 @@ const details = [
       }
 
       if (fieldId === 'emailAddress') {
-        if (!value) {
-          showError(fieldId, 'Please enter your email address.');
+        if (value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+          showError(
+            fieldId,
+            'Please enter a valid email address, or leave it blank.',
+          );
           return false;
         }
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -475,7 +478,10 @@ const details = [
           status.className =
             'mb-6 p-4 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
           status.innerHTML =
-            '✅ <strong>Thank you!</strong> Your message has been received. We will respond within 24 hours.';
+            '✅ <strong>Thank you!</strong> Your message has been received. ' +
+            (payload.emailAddress
+              ? 'A receipt has been sent to your email. We will respond within 3 working days.'
+              : 'We will respond within 3 working days.');
           status.classList.remove('hidden');
           form.reset();
         } else {

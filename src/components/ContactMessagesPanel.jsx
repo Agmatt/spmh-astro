@@ -348,12 +348,18 @@ export default function ContactMessagesPanel({ userId, role }) {
             <div
               className='border-t p-4 flex flex-wrap gap-2 justify-between'
               style={{ borderColor: C.border }}>
-              <a
-                href={`mailto:${selected.email}?subject=${encodeURIComponent(`Re: ${selected.subject}`)}`}
-                className='px-4 py-2 rounded-lg text-white text-sm font-medium'
-                style={{ background: C.red }}>
-                Reply by email
-              </a>
+              {selected.email ? (
+                <a
+                  href={`mailto:${selected.email}?subject=${encodeURIComponent(`Re: ${selected.subject}`)}`}
+                  className='px-4 py-2 rounded-lg text-white text-sm font-medium'
+                  style={{ background: C.red }}>
+                  Reply by email
+                </a>
+              ) : (
+                <span className='text-xs' style={{ color: C.muted }}>
+                  No email address given
+                </span>
+              )}
               {isSuperAdmin && (
                 <button
                   onClick={() => deleteMessage(selected)}
