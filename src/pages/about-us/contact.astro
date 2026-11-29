@@ -147,7 +147,7 @@ const details = [
         <!-- Added action="/api/contact" as a fallback -->
         <form
           id='contactForm'
-          action='/api/contact'
+          action='/api/appointments/contact'
           method='POST'
           novalidate
           class='space-y-5'>
@@ -463,7 +463,7 @@ const details = [
       const payload = Object.fromEntries(formData.entries());
 
       try {
-        const res = await fetch('/api/contact', {
+        const res = await fetch('/api/appointments/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
