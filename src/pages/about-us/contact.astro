@@ -14,7 +14,7 @@ const details = [
   },
   {
     label: 'Emergency & Phone',
-    value: '+254 111 817 447', // UPDATE THIS
+    value: '+254 111 817 447',
     icon: 'M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z',
   },
   {
@@ -28,9 +28,10 @@ const details = [
 <Layout
   title="Contact Us | St. Paul's Mission Hospital Homa Bay"
   description="Get in touch with St. Paul's Mission Hospital. Find our location in Homa Bay, opening hours, and send us a message. Available 24/7 for emergency care.">
-  <!-- HERO SECTION -->
+  <!-- ========================================== -->
+  <!-- SECTION 1: HERO SECTION                    -->
+  <!-- ========================================== -->
   <header class='relative bg-[#125276] text-white overflow-hidden py-24 sm:py-32 border-b border-[#0e4260]'>
-    <!-- Background Image & Overlay -->
     <div class='absolute inset-0'>
       <img
         src='/img/24.jpg'
@@ -60,207 +61,441 @@ const details = [
     </div>
   </header>
 
-  <main class='bg-white'>
-    <!-- DETAILS & FORM GRID -->
-    <section class='container mx-auto max-w-7xl px-6 lg:px-8 py-16 lg:py-24'>
-      <div class='grid lg:grid-cols-12 gap-12 lg:gap-20'>
-        <!-- Left: Location & Hours -->
-        <div class='lg:col-span-5 space-y-10'>
-          <div class='mb-8'>
-            <h2 class='text-2xl font-bold text-slate-900 mb-2'>
-              Contact Information
-            </h2>
-            <p class='text-slate-500 font-light'>
-              Reach out to our administrative or patient affairs offices.
-            </p>
-          </div>
-
-          <!-- Info Cards -->
-          <div class='space-y-6'>
-            {details.map((detail) => (
-              <div class='flex gap-5 items-start group'>
-                <div class='flex-shrink-0'>
-                  <div class='flex items-center justify-center h-12 w-12 rounded-2xl bg-slate-50 border border-slate-100 text-[#125276] group-hover:bg-[#125276] group-hover:text-white transition-colors duration-300 shadow-sm'>
-                    <svg
-                      class='w-5 h-5'
-                      fill='none'
-                      stroke='currentColor'
-                      stroke-width='2'
-                      viewBox='0 0 24 24'>
-                      <path
-                        stroke-linecap='round'
-                        stroke-linejoin='round'
-                        d={detail.icon}
-                      />
-                    </svg>
-                  </div>
-                </div>
-                <div class='pt-1'>
-                  <p class='text-[10px] font-black text-[#860f0f] uppercase tracking-[0.2em] mb-1'>
-                    {detail.label}
-                  </p>
-                  <p class='text-base font-medium text-slate-700 leading-relaxed'>
-                    {detail.value}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <!-- Embedded Map -->
-          <div class='pt-8 border-t border-slate-100'>
-            <h3 class='text-xl font-bold text-slate-900 mb-4 tracking-tight'>
-              Find Us
-            </h3>
-            <div class='relative w-full h-[300px] rounded-2xl overflow-hidden shadow-lg border border-slate-200'>
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.742385312345!2d34.4607123!3d-0.5255383!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19d52f95c5555555%3A0x5555555555555555!2sSt.%20Paul's%20Mission%20Hospital!5e0!3m2!1sen!2ske!4v1700000000000!5m2!1sen!2ske"
-                class='absolute inset-0 w-full h-full border-0'
-                allowfullscreen=''
-                loading='lazy'
-                referrerpolicy='no-referrer-when-downgrade'
-                title="St. Paul's Mission Hospital Interactive Map">
-              </iframe>
-            </div>
-          </div>
+  <!-- ========================================== -->
+  <!-- SECTION 2: CONTACT DETAILS & FORM          -->
+  <!-- ========================================== -->
+  <section class='bg-white container mx-auto max-w-7xl px-6 lg:px-8 py-16 lg:py-24'>
+    <div class='grid lg:grid-cols-12 gap-12 lg:gap-20'>
+      <!-- Left Column: Location & Hours -->
+      <div class='lg:col-span-5 space-y-10'>
+        <div class='mb-8'>
+          <h2 class='text-2xl font-bold text-slate-900 mb-2'>
+            Contact Information
+          </h2>
+          <p class='text-slate-500 font-light'>
+            Reach out to our administrative or patient affairs offices.
+          </p>
         </div>
 
-        <!-- Right: Contact Form -->
-        <div class='lg:col-span-7'>
-          <div class='bg-slate-50 p-8 lg:p-12 rounded-3xl border border-slate-100 shadow-sm'>
-            <div class='mb-8'>
-              <h2 class='text-3xl font-bold text-slate-900 mb-3 tracking-tight'>
-                Send Us a Message
-              </h2>
-              <p class='text-slate-500 text-base font-light'>
-                For more detailed inquiries or feedback, please fill out the
-                form below. We'll respond within 24 hours.
-              </p>
-            </div>
-
-            <form
-              action='https://formspree.io/f/movnbakk'
-              method='POST'
-              class='space-y-5'>
-              <div class='grid grid-cols-1 md:grid-cols-2 gap-5'>
-                <!-- Full Name -->
-                <div>
-                  <label
-                    for='fullName'
-                    class='block text-sm font-bold text-slate-700 mb-2'>
-                    Full Name <span class='text-[#860f0f]'>*</span>
-                  </label>
-                  <input
-                    type='text'
-                    name='fullName'
-                    id='fullName'
-                    required
-                    placeholder='John Doe'
-                    class='w-full px-4 py-3 border border-slate-200 rounded-xl bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#125276] focus:border-transparent transition-all'
-                  />
-                </div>
-
-                <!-- Email -->
-                <div>
-                  <label
-                    for='emailAddress'
-                    class='block text-sm font-bold text-slate-700 mb-2'>
-                    Email Address <span class='text-[#860f0f]'>*</span>
-                  </label>
-                  <input
-                    type='email'
-                    name='emailAddress'
-                    id='emailAddress'
-                    required
-                    placeholder='john@example.com'
-                    class='w-full px-4 py-3 border border-slate-200 rounded-xl bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#125276] focus:border-transparent transition-all'
-                  />
-                </div>
-              </div>
-
-              <div class='grid grid-cols-1 md:grid-cols-2 gap-5'>
-                <!-- Phone -->
-                <div>
-                  <label
-                    for='phone'
-                    class='block text-sm font-bold text-slate-700 mb-2'>
-                    Phone Number{' '}
-                    <span class='text-slate-400 font-normal'>(Optional)</span>
-                  </label>
-                  <input
-                    type='tel'
-                    name='phone'
-                    id='phone'
-                    placeholder='+254 700 000 000'
-                    class='w-full px-4 py-3 border border-slate-200 rounded-xl bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#125276] focus:border-transparent transition-all'
-                  />
-                </div>
-
-                <!-- Subject -->
-                <div>
-                  <label
-                    for='subject'
-                    class='block text-sm font-bold text-slate-700 mb-2'>
-                    Inquiry Type <span class='text-[#860f0f]'>*</span>
-                  </label>
-                  <select
-                    name='subject'
-                    id='subject'
-                    required
-                    class='w-full px-4 py-3 border border-slate-200 rounded-xl bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#125276] focus:border-transparent transition-all appearance-none'>
-                    <option value='' disabled selected>
-                      Select a topic
-                    </option>
-                    <option value='Appointment'>Appointment Request</option>
-                    <option value='Medical Services'>
-                      Medical Services Info
-                    </option>
-                    <option value='Patient Feedback'>Patient Feedback</option>
-                    <option value='Partnership'>Partnership Inquiry</option>
-                    <option value='Other'>Other</option>
-                  </select>
-                </div>
-              </div>
-
-              <!-- Message -->
-              <div>
-                <label
-                  for='message'
-                  class='block text-sm font-bold text-slate-700 mb-2'>
-                  Your Message <span class='text-[#860f0f]'>*</span>
-                </label>
-                <textarea
-                  name='message'
-                  id='message'
-                  rows='5'
-                  required
-                  placeholder='How can we help you?'
-                  class='w-full px-4 py-3 border border-slate-200 rounded-xl bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#125276] focus:border-transparent transition-all resize-none'></textarea>
-              </div>
-
-              <!-- Submit -->
-              <div class='pt-4'>
-                <button
-                  type='submit'
-                  class='w-full px-8 py-4 bg-[#125276] text-white font-bold rounded-xl hover:bg-[#0e4260] shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2 group'>
-                  Send Message
+        <!-- Info Cards -->
+        <div class='space-y-6'>
+          {details.map((detail) => (
+            <div class='flex gap-5 items-start group'>
+              <div class='flex-shrink-0'>
+                <div class='flex items-center justify-center h-12 w-12 rounded-2xl bg-slate-50 border border-slate-100 text-[#125276] group-hover:bg-[#125276] group-hover:text-white transition-colors duration-300 shadow-sm'>
                   <svg
-                    class='w-5 h-5 group-hover:translate-x-1 transition-transform'
+                    class='w-5 h-5'
                     fill='none'
                     stroke='currentColor'
+                    stroke-width='2'
                     viewBox='0 0 24 24'>
                     <path
                       stroke-linecap='round'
                       stroke-linejoin='round'
-                      stroke-width='2'
-                      d='M14 5l7 7m0 0l-7 7m7-7H3'></path>
+                      d={detail.icon}
+                    />
                   </svg>
-                </button>
+                </div>
               </div>
-            </form>
+              <div class='pt-1'>
+                <p class='text-[10px] font-black text-[#860f0f] uppercase tracking-[0.2em] mb-1'>
+                  {detail.label}
+                </p>
+                <p class='text-base font-medium text-slate-700 leading-relaxed'>
+                  {detail.value}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Embedded Map -->
+        <div class='pt-8 border-t border-slate-100'>
+          <h3 class='text-xl font-bold text-slate-900 mb-4 tracking-tight'>
+            Find Us
+          </h3>
+          <div class='relative w-full h-[300px] rounded-2xl overflow-hidden shadow-lg border border-slate-200'>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.742385312345!2d34.4607123!3d-0.5255383!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19d52f95c5555555%3A0x5555555555555555!2sSt.%20Paul's%20Mission%20Hospital!5e0!3m2!1sen!2ske!4v1700000000000!5m2!1sen!2ske"
+              class='absolute inset-0 w-full h-full border-0'
+              allowfullscreen=''
+              loading='lazy'
+              referrerpolicy='no-referrer-when-downgrade'
+              title="St. Paul's Mission Hospital Interactive Map">
+            </iframe>
           </div>
         </div>
       </div>
-    </section>
-  </main>
+
+      <!-- Right Column: Form Container -->
+      <div class='lg:col-span-7 bg-slate-50 p-8 lg:p-12 rounded-3xl border border-slate-100 shadow-sm'>
+        <div class='mb-8'>
+          <h2 class='text-3xl font-bold text-slate-900 mb-3 tracking-tight'>
+            Send Us a Message
+          </h2>
+          <p class='text-slate-500 text-base font-light'>
+            For more detailed inquiries or feedback, please fill out the form
+            below. We'll respond within 24 hours.
+          </p>
+        </div>
+
+        <!-- Success / Error Banner -->
+        <div
+          id='formStatus'
+          class='hidden mb-6 p-4 rounded-xl text-sm font-medium'></div>
+
+        <!-- Added action="/api/contact" as a fallback -->
+        <form
+          id='contactForm'
+          action='/api/contact'
+          method='POST'
+          novalidate
+          class='space-y-5'>
+          <!-- Honeypot (invisible to humans, catches bots) -->
+          <input
+            type='text'
+            name='honeypot'
+            id='honeypot'
+            tabindex='-1'
+            autocomplete='off'
+            class='absolute opacity-0 pointer-events-none'
+            style='left:-9999px;'
+          />
+
+          <div class='grid grid-cols-1 md:grid-cols-2 gap-5'>
+            <!-- Full Name -->
+            <div>
+              <label
+                for='fullName'
+                class='block text-sm font-bold text-slate-700 mb-2'>
+                Full Name <span class='text-[#860f0f]'>*</span>
+              </label>
+              <input
+                type='text'
+                name='fullName'
+                id='fullName'
+                required
+                placeholder='John Doe'
+                class='w-full px-4 py-3 border border-slate-200 rounded-xl bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#125276] focus:border-transparent transition-all'
+              />
+              <p
+                class='hidden text-xs text-red-600 mt-1.5 font-medium'
+                data-error='fullName'></p>
+            </div>
+
+            <!-- Email -->
+            <div>
+              <label
+                for='emailAddress'
+                class='block text-sm font-bold text-slate-700 mb-2'>
+                Email Address <span class='text-[#860f0f]'>*</span>
+              </label>
+              <input
+                type='email'
+                name='emailAddress'
+                id='emailAddress'
+                required
+                placeholder='john@example.com'
+                class='w-full px-4 py-3 border border-slate-200 rounded-xl bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#125276] focus:border-transparent transition-all'
+              />
+              <p
+                class='hidden text-xs text-red-600 mt-1.5 font-medium'
+                data-error='emailAddress'></p>
+            </div>
+          </div>
+
+          <div class='grid grid-cols-1 md:grid-cols-2 gap-5'>
+            <!-- Phone -->
+            <div>
+              <label
+                for='phone'
+                class='block text-sm font-bold text-slate-700 mb-2'>
+                Phone Number{' '}
+                <span class='text-slate-400 font-normal'>(Optional)</span>
+              </label>
+              <input
+                type='tel'
+                name='phone'
+                id='phone'
+                placeholder='+254 700 000 000'
+                class='w-full px-4 py-3 border border-slate-200 rounded-xl bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#125276] focus:border-transparent transition-all'
+              />
+              <p
+                class='hidden text-xs text-red-600 mt-1.5 font-medium'
+                data-error='phone'></p>
+            </div>
+
+            <!-- Subject -->
+            <div>
+              <label
+                for='subject'
+                class='block text-sm font-bold text-slate-700 mb-2'>
+                Inquiry Type <span class='text-[#860f0f]'>*</span>
+              </label>
+              <select
+                name='subject'
+                id='subject'
+                required
+                class='w-full px-4 py-3 border border-slate-200 rounded-xl bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#125276] focus:border-transparent transition-all appearance-none'>
+                <option value='' disabled selected>
+                  Select a topic
+                </option>
+                <option value='Appointment'>Appointment Request</option>
+                <option value='Medical Services'>Medical Services Info</option>
+                <option value='Patient Feedback'>Patient Feedback</option>
+                <option value='Partnership'>Partnership Inquiry</option>
+                <option value='Other'>Other</option>
+              </select>
+              <p
+                class='hidden text-xs text-red-600 mt-1.5 font-medium'
+                data-error='subject'></p>
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div>
+            <label
+              for='message'
+              class='block text-sm font-bold text-slate-700 mb-2'>
+              Your Message <span class='text-[#860f0f]'>*</span>
+            </label>
+            <textarea
+              name='message'
+              id='message'
+              rows='5'
+              required
+              placeholder='How can we help you?'
+              class='w-full px-4 py-3 border border-slate-200 rounded-xl bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#125276] focus:border-transparent transition-all resize-none'></textarea>
+            <p
+              class='hidden text-xs text-red-600 mt-1.5 font-medium'
+              data-error='message'></p>
+          </div>
+
+          <!-- Submit -->
+          <div class='pt-4'>
+            <button
+              type='submit'
+              id='submitBtn'
+              class='w-full px-8 py-4 bg-[#125276] text-white font-bold rounded-xl hover:bg-[#0e4260] shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2 group disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0'>
+              <span id='btnText'>Send Message</span>
+              <svg
+                id='btnIcon'
+                class='w-5 h-5 group-hover:translate-x-1 transition-transform'
+                fill='none'
+                stroke='currentColor'
+                viewBox='0 0 24 24'>
+                <path
+                  stroke-linecap='round'
+                  stroke-linejoin='round'
+                  stroke-width='2'
+                  d='M14 5l7 7m0 0l-7 7m7-7H3'></path>
+              </svg>
+              <svg
+                id='btnSpinner'
+                class='hidden w-5 h-5 animate-spin'
+                fill='none'
+                viewBox='0 0 24 24'>
+                <circle
+                  class='opacity-25'
+                  cx='12'
+                  cy='12'
+                  r='10'
+                  stroke='currentColor'
+                  stroke-width='4'></circle>
+                <path
+                  class='opacity-75'
+                  fill='currentColor'
+                  d='M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z'></path>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
 </Layout>
+
+<!-- ========================================== -->
+<!-- SCRIPT: FORM VALIDATION & SUBMISSION       -->
+<!-- ========================================== -->
+<script>
+  // Wrap in DOMContentLoaded to ensure elements exist before we query them
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('contactForm') as HTMLFormElement;
+    const status = document.getElementById('formStatus') as HTMLDivElement;
+    const submitBtn = document.getElementById('submitBtn') as HTMLButtonElement;
+    const btnText = document.getElementById('btnText') as HTMLSpanElement;
+    const btnIcon = document.getElementById('btnIcon') as HTMLElement;
+    const btnSpinner = document.getElementById('btnSpinner') as HTMLElement;
+
+    if (!form) return; // Safety check
+
+    const showError = (fieldId: string, msg: string) => {
+      const input = document.getElementById(fieldId) as
+        HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+      const errorEl = document.querySelector(
+        `[data-error="${fieldId}"]`,
+      ) as HTMLElement;
+      if (!input || !errorEl) return;
+
+      input.classList.add(
+        'border-red-500',
+        'ring-2',
+        'ring-red-200',
+        'bg-red-50/40',
+      );
+      input.classList.remove('border-slate-200');
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+    };
+
+    const clearError = (fieldId: string) => {
+      const input = document.getElementById(fieldId) as
+        HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+      const errorEl = document.querySelector(
+        `[data-error="${fieldId}"]`,
+      ) as HTMLElement;
+      if (!input || !errorEl) return;
+
+      input.classList.remove(
+        'border-red-500',
+        'ring-2',
+        'ring-red-200',
+        'bg-red-50/40',
+      );
+      input.classList.add('border-slate-200');
+      errorEl.classList.add('hidden');
+    };
+
+    const validateField = (fieldId: string): boolean => {
+      const input = document.getElementById(fieldId) as
+        HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+      if (!input) return false;
+      const value = input.value.trim();
+
+      if (fieldId === 'fullName') {
+        if (!value) {
+          showError(fieldId, 'Please enter your full name.');
+          return false;
+        }
+        if (value.length < 3) {
+          showError(fieldId, 'Name must be at least 3 characters.');
+          return false;
+        }
+      }
+
+      if (fieldId === 'emailAddress') {
+        if (!value) {
+          showError(fieldId, 'Please enter your email address.');
+          return false;
+        }
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(value)) {
+          showError(fieldId, 'Please enter a valid email address.');
+          return false;
+        }
+      }
+
+      if (fieldId === 'subject') {
+        if (!value) {
+          showError(fieldId, 'Please select an inquiry type.');
+          return false;
+        }
+      }
+
+      if (fieldId === 'message') {
+        if (!value) {
+          showError(fieldId, 'Please enter your message.');
+          return false;
+        }
+        if (value.length < 10) {
+          showError(fieldId, 'Message must be at least 10 characters.');
+          return false;
+        }
+      }
+
+      clearError(fieldId);
+      return true;
+    };
+
+    // Real-time validation on blur
+    ['fullName', 'emailAddress', 'subject', 'message'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('blur', () => validateField(id));
+        el.addEventListener('input', () => {
+          const errorEl = document.querySelector(`[data-error="${id}"]`);
+          if (errorEl && !errorEl.classList.contains('hidden')) {
+            validateField(id);
+          }
+        });
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); // This stops native form submission (Formspree)
+
+      const fieldsToValidate = [
+        'fullName',
+        'emailAddress',
+        'subject',
+        'message',
+      ];
+      const isValid = fieldsToValidate.every((id) => validateField(id));
+
+      if (!isValid) {
+        status.className =
+          'mb-6 p-4 rounded-xl text-sm font-medium bg-red-50 text-red-700 border border-red-200';
+        status.textContent =
+          '⚠ Please fix the highlighted errors before submitting.';
+        status.classList.remove('hidden');
+        return;
+      }
+
+      // Loading state
+      submitBtn.disabled = true;
+      btnText.textContent = 'Sending...';
+      btnIcon.classList.add('hidden');
+      btnSpinner.classList.remove('hidden');
+      status.classList.add('hidden');
+
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          status.className =
+            'mb-6 p-4 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+          status.innerHTML =
+            '✅ <strong>Thank you!</strong> Your message has been received. We will respond within 24 hours.';
+          status.classList.remove('hidden');
+          form.reset();
+        } else {
+          throw new Error(data.error || 'Submission failed');
+        }
+      } catch (err) {
+        status.className =
+          'mb-6 p-4 rounded-xl text-sm font-medium bg-red-50 text-red-700 border border-red-200';
+        status.textContent =
+          '⚠ ' +
+          (err instanceof Error
+            ? err.message
+            : 'Something went wrong. Please try again.');
+        status.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        btnText.textContent = 'Send Message';
+        btnIcon.classList.remove('hidden');
+        btnSpinner.classList.add('hidden');
+      }
+    });
+  });
+</script>
